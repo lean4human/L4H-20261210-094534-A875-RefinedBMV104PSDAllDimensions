@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ be any finite dimension and let $A,B\\in M_d(\\mathbb C)$ be positive semidefinite.",
+      "id": "matrix-domain",
+      "lean_fragment": "∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ),\n    A.PosSemidef → B.PosSemidef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal W_{10,4}$ be the set of the $\\binom{14}{4}=1001$ ordered words containing ten letters $A$ and four letters $B$.",
+      "id": "ordered-words",
+      "lean_fragment": "def bmv104Words : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (bmv104Words 0 b).map (false :: ·)\n  | a + 1, 0 => (bmv104Words a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n    (bmv104Words a (b + 1)).map (true :: ·) ++\n      (bmv104Words (a + 1) b).map (false :: ·)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $w\\in\\mathcal W_{10,4}$, write $w(A,B)$ for the matrix product in the order specified by $w$.",
+      "id": "word-evaluation",
+      "lean_fragment": "noncomputable def bmv104Eval {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) :\n    List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * bmv104Eval A B w\n  | false :: w => B * bmv104Eval A B w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\frac{1}{1001}\\sum_{w\\in\\mathcal W_{10,4}}\\operatorname{Re}\\operatorname{Tr}\\bigl(w(A,B)\\bigr)\n\\ge \\operatorname{Re}\\operatorname{Tr}\\bigl((A^{5/2}B)^4\\bigr)?\n$$",
+      "id": "mean-and-bound",
+      "lean_fragment": "((bmv104Words 10 4).map fun w => (Matrix.trace (bmv104Eval A B w)).re).sum / 1001",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\operatorname{Tr}$ is the ordinary, unnormalized matrix trace. The spectral power $A^{5/2}$ raises each eigenvalue to the power $5/2$, with $0^{5/2}=0$.",
+      "id": "spectral-power-and-trace",
+      "lean_fragment": "(Matrix.trace ((A ^ (10 / 4 : ℝ) * B) ^ (4 : ℕ))).re ≤ bmv104MeanTrace A B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two matrices have the same finite size and may be singular. The Lean quantifier includes the zero-dimensional case, where both sides vanish.",
+      "id": "singular-and-empty-size",
+      "lean_fragment": "∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ),\n    A.PosSemidef → B.PosSemidef →\n      (Matrix.trace ((A ^ (10 / 4 : ℝ) * B) ^ (4 : ℕ))).re ≤ bmv104MeanTrace A B",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8df888547c42f85007cda143a96a02547ebf2b95",
+  "reading": {
+    "en": {
+      "contribution": "A formal proof establishes the mean-word-trace lower bound for ten A letters and four B letters for every complex positive semidefinite pair of common finite size, allowing singular inputs. The ordinary real trace and denominator 1001 express the paper’s inequality precisely.",
+      "credit": "Daniel Hägele states the product comparison in arXiv:2611.00129v1, PDF p. 2, Section 1, and proves the ranges in Theorem 2. The full (10,4) product case is established by TrureTuring contributors in RefinedBMV.product_bound104 at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Hägele’s refined Bessis–Moussa–Villani conjecture concerns quantitative lower bounds on averages of word traces. The product comparison E_{n,m} in Section 1 suffices for the exponential comparison by Lemma 2. This specialization addresses the stronger comparison for counts (10,4) in arbitrary finite size.",
+      "statement": "Let $d$ be any finite dimension and let $A,B\\in M_d(\\mathbb C)$ be positive semidefinite. Let $\\mathcal W_{10,4}$ be the set of the $\\binom{14}{4}=1001$ ordered words containing ten letters $A$ and four letters $B$. For $w\\in\\mathcal W_{10,4}$, write $w(A,B)$ for the matrix product in the order specified by $w$. Does the following inequality hold for every such pair?\n\n$$\n\\frac{1}{1001}\\sum_{w\\in\\mathcal W_{10,4}}\\operatorname{Re}\\operatorname{Tr}\\bigl(w(A,B)\\bigr)\n\\ge \\operatorname{Re}\\operatorname{Tr}\\bigl((A^{5/2}B)^4\\bigr)?\n$$\n\nHere $\\operatorname{Tr}$ is the ordinary, unnormalized matrix trace. The spectral power $A^{5/2}$ raises each eigenvalue to the power $5/2$, with $0^{5/2}=0$.",
+      "title": "The refined Bessis–Moussa–Villani product lower bound at (10,4) in all finite dimensions"
+    },
+    "zh": {
+      "contribution": "该目标的形式化证明将给出十个 A 与四个 B 所有有序词的平均迹下界，适用于任意同阶有限维复半正定矩阵，包括奇异矩阵。实部与分母 1001 精确表达论文的普通迹比较。",
+      "credit": "Daniel Hägele 在 arXiv:2611.00129v1 第 2 页 §1 引入乘积比较式，定理 2 证明其部分范围。TrureTuring 贡献者在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 RefinedBMV.product_bound104 中证明 (10,4) 的任意有限维半正定乘积迹下界。",
+      "motivation": "Hägele 的精细 Bessis–Moussa–Villani 猜想研究矩阵有序词平均迹的定量下界。论文第 2 页的乘积比较式 Eₙ,ₘ 经引理 2 蕴含指数迹下界。本题考察字母计数为 (10,4) 的任意有限维加强式。",
+      "statement": "设 $d$ 为任意有限维数，$A,B\\in M_d(\\mathbb C)$ 为半正定矩阵。令 $\\mathcal W_{10,4}$ 为恰含十个字母 $A$ 和四个字母 $B$ 的全部 $\\binom{14}{4}=1001$ 个有序词。对每个 $w\\in\\mathcal W_{10,4}$，令 $w(A,B)$ 为按词中次序相乘所得的矩阵。问每一对这样的矩阵是否都满足下式？\n\n$$\n\\frac{1}{1001}\\sum_{w\\in\\mathcal W_{10,4}}\\operatorname{Re}\\operatorname{Tr}\\bigl(w(A,B)\\bigr)\n\\ge \\operatorname{Re}\\operatorname{Tr}\\bigl((A^{5/2}B)^4\\bigr)?\n$$\n\n这里 $\\operatorname{Tr}$ 是通常的非归一化矩阵迹。谱幂 $A^{5/2}$ 将每个特征值取 $5/2$ 次幂，其中 $0^{5/2}=0$。",
+      "title": "任意有限维的精细 Bessis–Moussa–Villani 乘积迹下界（10,4）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-094534-A875-RefinedBMV104PSDAllDimensions",
+  "review_scope": {
+    "boundary_cases": "Both matrices may be singular, and zero eigenvalues have spectral power zero. The dimension Fin 0 gives equality because traces are empty sums. Commuting PSD scalar and identity examples give equality.",
+    "correspondence": {
+      "conclusion": "Lean states that the real trace of the fourth power of A^(10/4) times B is at most the average of the real traces of every ordered word, which agrees with the displayed ≥ direction.",
+      "correspondence": "Both translations preserve the universal scope, PSD assumptions, count and displayed formula. Word reversal conjugates and permutes the trace sum, while the comparator has real trace by cyclicity and the Hermitian spectral sandwich. Thus real parts preserve the source inequality and 1001 is the exact binomial normalization.",
+      "definitions": "The Boolean recursion enumerates each of the 1001 orderings with true for A and false for B exactly once. Evaluation preserves order, and the mean uses the ordinary real trace. The comparator uses the spectral real power 10/4 followed by the fourth matrix power.",
+      "hypotheses": "The target quantifies d : ℕ and two complex matrices of common size d, with independent PosSemidef premises. Both singular and nonsingular PSD matrices are admitted.",
+      "reviewer": "site-review-IAVM_EaCoHm37g-GrMfQasiqEVLlQ5rzn3rkEpBjHsk",
+      "scope": "The frozen question is E_{10,4}. Theorem 2 proves d ≤ 2 at this bidegree. Lemma 2 implies L_{10,4}, recorded as L4H-20261208-005621-C970-RefinedBMV104AllDimensions. The fixed TrureTuring theorem separately establishes the full product statement.",
+      "source_statement": "PDF p. 2, Section 1 defines A_{n,m} as the average of traces over all ordered words and displays E_{n,m} for positive semidefinite matrices. The specialization uses n=10 and m=4."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own ordered enumeration, evaluation and mean. It uses matrix trace, positive semidefiniteness, real spectral power and natural power. The separate solution imports the fixed TenFour module and applies product_bound104 after clearing the positive denominator.",
+    "domains": "All finite common complex square matrix sizes, positive semidefinite A and B, real trace values, a fixed Boolean word set and positive real spectral exponent five halves.",
+    "nonvacuity": "Zero and identity matrices satisfy PosSemidef in each finite size. The identity pair in positive size gives a nonzero trace, and the word recursion has exactly 1001 orderings.",
+    "preparer": "site-publication-8df888547c42f85007cda143a96a02547ebf2b95",
+    "reviewer": "site-review-IAVM_EaCoHm37g-GrMfQasiqEVLlQ5rzn3rkEpBjHsk",
+    "source_sha256": "9548c94af0b7b95777d570b028fa41513ad6ff5d1fb00beb442dc35f078b63c5",
+    "target_digest": "b5c757abf5f48f9d2c66064668ba0c57e7c58190002f7b660548862f9ad76089"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Hägele"
+    ],
+    "locator": "arXiv:2611.00129v1, PDF p. 2, §1, displayed (Eₙ,ₘ), specialized to n = 10 and m = 4, with the proved ranges in Theorem 2. PDF p. 3, Lemma 2 gives the implication to (Lₙ,ₘ).",
+    "path": "README.md",
+    "prior_credit": "Hägele introduces the general product comparison and proves it for one or two copies of the second letter in any dimension, for dimension at most two, and for three copies of the second letter with three or four of the first in dimension three. The TrureTuring contributors prove the (10,4) product comparison in every finite dimension in RefinedBMV.product_bound104 at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "8df888547c42f85007cda143a96a02547ebf2b95",
+    "sha256": "9548c94af0b7b95777d570b028fa41513ad6ff5d1fb00beb442dc35f078b63c5"
+  },
+  "source_digest": "9548c94af0b7b95777d570b028fa41513ad6ff5d1fb00beb442dc35f078b63c5",
+  "sources": {
+    "README.md": {
+      "sha256": "9548c94af0b7b95777d570b028fa41513ad6ff5d1fb00beb442dc35f078b63c5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator\n\n/- The two word helpers are adapted from TrureTuring (Apache-2.0),\nD5/S3/Quantum/Analysis/RefinedBMVWords.lean at 1161e97e2525bf5f234321685d4420c8c52f30a4. -/\n\n/-- List all ordered words with the requested counts of the first and second letters. -/\ndef bmv104Words : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (bmv104Words 0 b).map (false :: ·)\n  | a + 1, 0 => (bmv104Words a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n    (bmv104Words a (b + 1)).map (true :: ·) ++\n      (bmv104Words (a + 1) b).map (false :: ·)\n\n/-- Evaluate a word as an ordered product, using true for A and false for B. -/\nnoncomputable def bmv104Eval {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) :\n    List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * bmv104Eval A B w\n  | false :: w => B * bmv104Eval A B w\n\n/-- The mean real trace of the 1001 words with ten copies of A and four of B. -/\nnoncomputable def bmv104MeanTrace {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  ((bmv104Words 10 4).map fun w => (Matrix.trace (bmv104Eval A B w)).re).sum / 1001\n\n/-- The product trace lower comparison at bidegree (10,4) in every finite size. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℂ),\n    A.PosSemidef → B.PosSemidef →\n      (Matrix.trace ((A ^ (10 / 4 : ℝ) * B) ^ (4 : ℕ))).re ≤ bmv104MeanTrace A B\n",
+    "state": "preparing",
+    "target_digest": "b5c757abf5f48f9d2c66064668ba0c57e7c58190002f7b660548862f9ad76089"
+  },
+  "target_id": "proposition"
+}

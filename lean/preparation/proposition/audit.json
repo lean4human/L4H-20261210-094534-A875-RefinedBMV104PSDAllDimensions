@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Singular inputs are admitted, and Fin 0 has empty trace sums. Every positive finite dimension of the paper is included.",
+      "clause": "matrix-domain",
+      "conclusion": "Under both premises the conclusion is the real trace product comparison E_{10,4} for the whole finite-dimensional domain.",
+      "definitions": "Matrix (Fin d) (Fin d) ℂ represents the complex square matrix domain, and PosSemidef expresses positive semidefiniteness.",
+      "dependencies": "Mathlib supplies complex matrices, the finite index type and the positive semidefinite predicate used by the frozen proposition.",
+      "hypotheses": "The two independent PosSemidef premises match Hägele’s hypotheses on both A and B in Section 1. Invertibility is unnecessary.",
+      "nonvacuity": "For every positive d the identity and zero matrices satisfy PosSemidef, giving admissible nonsingular and singular examples.",
+      "quantifiers": "The universal quantifier covers every natural dimension and every pair of complex matrices of that common size.",
+      "scope_and_credit": "Hägele introduces E_{n,m} on PDF p. 2, Section 1. Theorem 2 proves d ≤ 2 at the fixed bidegree (10,4). The target covers every finite dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base case is the single empty word. A zero count of one letter gives the unique repeated-letter word, completing the recursion.",
+      "clause": "ordered-words",
+      "conclusion": "The list bmv104Words 10 4 has 14 choose 4 = 1001 elements, corresponding to the summands of the paper’s S_{14,4}.",
+      "definitions": "The recursion splits nonempty words by their first Boolean letter, with disjoint true and false branches. Induction on the sum of counts gives exactly one occurrence of each ordered word.",
+      "dependencies": "The definition uses recursion on natural counts, List.map and append. The frozen comment credits the TrureTuring helper adaptation.",
+      "hypotheses": "Enumeration depends only on the letter counts and works under the enclosing two PSD hypotheses, even if A and B coincide.",
+      "nonvacuity": "There are 1001 words regardless of matrix entries or size, so the prescribed average has a strictly positive denominator.",
+      "quantifiers": "For each universally quantified matrix pair the fixed counts (10,4) specify all possible placements of four B letters among fourteen positions.",
+      "scope_and_credit": "The definition of A_{n,m} before equation (1) on PDF p. 2 uses every ordered word and the same inverse binomial normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word evaluates to the matrix identity. Matrix multiplication and the identity are still defined at Fin 0 and for singular matrices.",
+      "clause": "word-evaluation",
+      "conclusion": "The definition yields the ordered product w(A,B) for every enumerated word and preserves the order even for noncommuting matrices.",
+      "definitions": "The true branch prepends A and the false branch prepends B. Recursive multiplication thus produces the factors in the specified order.",
+      "dependencies": "The evaluator relies on Mathlib matrix multiplication and one, using structural recursion on the Boolean list.",
+      "hypotheses": "The common square matrix type makes each multiplication well defined. The two PosSemidef hypotheses apply to the enclosing target.",
+      "nonvacuity": "Every enumerated word can be evaluated without an inverse, so admissible singular and equal-matrix examples have well-defined products.",
+      "quantifiers": "The evaluator is defined for every word and every pair of complex matrices over the same finite dimension.",
+      "scope_and_credit": "Hägele defines the words in S_{p,m} on PDF p. 2. Lemma 1 on p. 3 identifies the same word set under the exchange of both letters and counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator remains positive at all sizes. Both terms become zero at Fin 0, and the PSD hypotheses allow singular matrices.",
+      "clause": "mean-and-bound",
+      "conclusion": "The display asserts mean ≥ Re Tr((A^(5/2)B)^4). The last line of wishpool_target_prop expresses precisely the same order, with the comparator on the left of ≤.",
+      "definitions": "bmv104MeanTrace sums the ordinary real parts of the word traces and divides by 1001. Real part commutes with the finite sum and real scaling.",
+      "dependencies": "The expression uses Matrix.trace, Complex.re, List.map, List.sum and real division, and its comparator uses Mathlib matrix powers.",
+      "hypotheses": "Positive semidefinite matrices are Hermitian. Adjoint reverses each word and conjugates its trace, and reversal permutes the enumerated word set, making the sum real.",
+      "nonvacuity": "The choices A=B=1 in any positive dimension give equality with trace d, so the universal assertion has admissible nonzero instances.",
+      "quantifiers": "The inequality holds for every d and every pair A,B satisfying the two PosSemidef premises, with n=10 and m=4 fixed.",
+      "scope_and_credit": "The statement specializes E_{n,m} in PDF p. 2. Lemma 2 implies L_{10,4} after exponential substitution. The separately credited product_bound104 establishes the full product comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive spectral exponent maps zero eigenvalues to zero, so singular A is admitted. The trace at Fin 0 is still an empty sum.",
+      "clause": "spectral-power-and-trace",
+      "conclusion": "The fourth power is applied to the matrix product A^(5/2)B. By cyclicity its trace equals the trace of (A^(5/4) B A^(5/4))^4, which is real.",
+      "definitions": "Matrix.trace is the ordinary diagonal sum. For a PSD matrix the real power is the spectral functional calculus power, and 10/4 equals 5/2.",
+      "dependencies": "Mathlib provides the real matrix power through matrix order and continuous functional calculus, and the ordinary natural matrix power through multiplication.",
+      "hypotheses": "A.PosSemidef guarantees nonnegative eigenvalues so the real exponent is well defined including zero. B.PosSemidef supplies the second paper hypothesis.",
+      "nonvacuity": "Admissible diagonal PSD examples with eigenvalues zero and one exist. The identity pair in positive size gives equality with each trace equal to d.",
+      "quantifiers": "The exponent 10/4 : ℝ and the fourth natural matrix power are fixed for every dimension and every positive semidefinite pair.",
+      "scope_and_credit": "The sentence below E_{n,m} on PDF p. 2 states the spectral theorem convention. The frozen 10/4 real exponent agrees with the one in the fixed upstream theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In size zero both sides vanish. In positive dimensions a zero A or zero B also yields zero on both sides because each product contains each letter.",
+      "clause": "singular-and-empty-size",
+      "conclusion": "For positive dimensions the conclusion is exactly E_{10,4}. In the added empty dimension each trace is zero and the inequality becomes zero ≤ zero.",
+      "definitions": "PosSemidef includes zero eigenvalues. Matrix.trace on Fin 0 is the empty sum and the word mean has the constant denominator 1001.",
+      "dependencies": "The finite index type, ordinary trace, positive spectral power and the defined ordered word functions give meaning to all boundary cases.",
+      "hypotheses": "The two PosSemidef assumptions are the entire matrix premises. Singular PSD pairs and the zero matrices therefore satisfy the hypotheses.",
+      "nonvacuity": "Zero and identity matrices provide admissible pairs in every finite size, including singular examples in every positive dimension.",
+      "quantifiers": "The dimension ranges over all natural numbers, including zero, and both matrices use identical finite square index types.",
+      "scope_and_credit": "The paper uses PSD inputs in Section 1 on PDF p. 2 and nonnegative eigenvalues on p. 4. The zero-dimensional extension is a trivial equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "35fa61b86e9a4fd3383358903acf6daa19e281e386a027bce8116b9d6234223c",
+  "repository": "lean4human/L4H-20261210-094534-A875-RefinedBMV104PSDAllDimensions",
+  "reviewer_operation": "site-review-IAVM_EaCoHm37g-GrMfQasiqEVLlQ5rzn3rkEpBjHsk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review read the whole frozen mathematical statement and assumptions, the frozen Lean definitions and Hägele arXiv:2611.00129v1, PDF pp. 2–3 and the relevant remarks on p. 8. Six anchored clauses account for the finite complex domain and both PSD premises, word enumeration, product order, the normalized real trace comparison, the spectral exponent and zero eigenvalues, and singular and empty sizes. Both decoded translations match the accepted publication content and the English statement and assumptions match the frozen manuscript verbatim. E_{10,4} extends the proved range of Theorem 2 for d>2. Lemma 2 relates it to the existing L_{10,4} record. The fixed product_bound104 statement has the same domain and direction, with the positive denominator cleared.",
+  "source_digest": "9548c94af0b7b95777d570b028fa41513ad6ff5d1fb00beb442dc35f078b63c5",
+  "target_id": "proposition"
+}
