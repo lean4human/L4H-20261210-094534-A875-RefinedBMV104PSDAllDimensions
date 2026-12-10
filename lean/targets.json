@@ -24,6 +24,30 @@
           "value": "这一乘积迹下界将第二个矩阵出现于任意四个位置时的平均迹与一个含谱幂的乘积迹联系起来，并由此推出同一组字母计数下的指数迹下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Both matrices may be singular, and zero eigenvalues have spectral power zero. The dimension Fin 0 gives equality because traces are empty sums. Commuting PSD scalar and identity examples give equality.",
+        "correspondence": {
+          "conclusion": "Lean states that the real trace of the fourth power of A^(10/4) times B is at most the average of the real traces of every ordered word, which agrees with the displayed ≥ direction.",
+          "correspondence": "Both translations preserve the universal scope, PSD assumptions, count and displayed formula. Word reversal conjugates and permutes the trace sum, while the comparator has real trace by cyclicity and the Hermitian spectral sandwich. Thus real parts preserve the source inequality and 1001 is the exact binomial normalization.",
+          "definitions": "The Boolean recursion enumerates each of the 1001 orderings with true for A and false for B exactly once. Evaluation preserves order, and the mean uses the ordinary real trace. The comparator uses the spectral real power 10/4 followed by the fourth matrix power.",
+          "hypotheses": "The target quantifies d : ℕ and two complex matrices of common size d, with independent PosSemidef premises. Both singular and nonsingular PSD matrices are admitted.",
+          "reviewer": "site-review-IAVM_EaCoHm37g-GrMfQasiqEVLlQ5rzn3rkEpBjHsk",
+          "scope": "The frozen question is E_{10,4}. Theorem 2 proves d ≤ 2 at this bidegree. Lemma 2 implies L_{10,4}, recorded as L4H-20261208-005621-C970-RefinedBMV104AllDimensions. The fixed TrureTuring theorem separately establishes the full product statement.",
+          "source_statement": "PDF p. 2, Section 1 defines A_{n,m} as the average of traces over all ordered words and displays E_{n,m} for positive semidefinite matrices. The specialization uses n=10 and m=4."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own ordered enumeration, evaluation and mean. It uses matrix trace, positive semidefiniteness, real spectral power and natural power. The separate solution imports the fixed TenFour module and applies product_bound104 after clearing the positive denominator.",
+        "domains": "All finite common complex square matrix sizes, positive semidefinite A and B, real trace values, a fixed Boolean word set and positive real spectral exponent five halves.",
+        "evidence": {
+          "audit_sha256": "52640fcd09ac10b1598ea2148dba37360716b84889485e3a97088694372d736f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "35fa61b86e9a4fd3383358903acf6daa19e281e386a027bce8116b9d6234223c"
+        },
+        "nonvacuity": "Zero and identity matrices satisfy PosSemidef in each finite size. The identity pair in positive size gives a nonzero trace, and the word recursion has exactly 1001 orderings.",
+        "preparer": "site-publication-8df888547c42f85007cda143a96a02547ebf2b95",
+        "reviewer": "site-review-IAVM_EaCoHm37g-GrMfQasiqEVLlQ5rzn3rkEpBjHsk",
+        "source_sha256": "9548c94af0b7b95777d570b028fa41513ad6ff5d1fb00beb442dc35f078b63c5",
+        "target_digest": "b5c757abf5f48f9d2c66064668ba0c57e7c58190002f7b660548862f9ad76089"
+      },
       "source": {
         "authors": [
           "Daniel Hägele"
@@ -34,7 +58,7 @@
         "revision": "8df888547c42f85007cda143a96a02547ebf2b95",
         "sha256": "9548c94af0b7b95777d570b028fa41513ad6ff5d1fb00beb442dc35f078b63c5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b5c757abf5f48f9d2c66064668ba0c57e7c58190002f7b660548862f9ad76089"
     }
   }
