@@ -23,10 +23,21 @@ private theorem bmv104Eval_eq {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) (w : 
   | cons letter w ih =>
     cases letter <;> simp only [bmv104Eval, RefinedBMV.evalWord, ih]
 
+-- Keep the word counts symbolic while proving the trace-sum equality.
+private theorem bmv104TraceSum_eq {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) (a b : ℕ) :
+    ((bmv104Words a b).map fun w => (Matrix.trace (bmv104Eval A B w)).re).sum =
+      ((RefinedBMV.balancedWords a b).map
+        fun w => (Matrix.trace (RefinedBMV.evalWord A B w)).re).sum := by
+  have trace_eq :
+      (fun w => (Matrix.trace (bmv104Eval A B w)).re) =
+        (fun w => (Matrix.trace (RefinedBMV.evalWord A B w)).re) :=
+    funext fun w =>
+      congrArg (fun M : Matrix (Fin d) (Fin d) ℂ => (Matrix.trace M).re) (bmv104Eval_eq A B w)
+  rw [bmv104Words_eq a b, trace_eq]
+
 theorem wishpool_solution : wishpool_target_prop := by
   intro d A B hA hB
   unfold bmv104MeanTrace
-  apply (le_div_iff₀ (by norm_num : (0 : ℝ) < 1001)).2
-  rw [mul_comm _ (1001 : ℝ)]
-  simpa only [bmv104Words_eq, bmv104Eval_eq] using
-    RefinedBMV.product_bound104 A B hA hB
+  refine (le_div_iff₀ (by norm_num : (0 : ℝ) < 1001)).2 ?_
+  exact (mul_comm _ (1001 : ℝ)).le.trans
+    ((RefinedBMV.product_bound104 A B hA hB).trans (bmv104TraceSum_eq A B 10 4).symm.le)
